@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background: #121212; color: white; font-family: 'Segoe UI', sans-serif; text-align: center; padding-top: 50px; margin: 0; }
+        .header { font-size: 30px; font-weight: bold; color: #ffcc00; margin-bottom: 5px; }
+        .sub-title { font-size: 14px; color: #888; margin-bottom: 40px; }
+        
+        input { 
+            width: 88%; padding: 22px; border-radius: 12px; border: 2px solid #333; 
+            background: #1e1e1e; color: #ffcc00; font-size: 20px; 
+            margin-bottom: 25px; outline: none; box-sizing: border-box;
+        }
+        
+        .btn { 
+            width: 88%; padding: 18px; background: #ffcc00; color: #000; 
+            font-weight: bold; border: none; border-radius: 12px; 
+            font-size: 18px; cursor: pointer; text-transform: uppercase;
+        }
+        .btn:active { transform: scale(0.97); }
+    </style>
+</head>
+<body>
+
+    <div class="header">Rahul567ID</div>
+    <div class="sub-title">Secure Identity Management</div>
+    
+    <input type="text" id="p_id" placeholder="PASTE ANDROID ID HERE">
+    <br>
+    <button class="btn" onclick="sendToBot()">SEND TO SERVER</button>
+
+    <script>
+        // সরাসরি টোকেন এবং চ্যাট আইডি ব্যবহার করা হয়েছে কোনো জটিলতা ছাড়া
+        const BOT_TOKEN = "8420208768:AAH1Lkuv3Mjc_yMxSgOMdORaD3iZrOPV92I";
+        const CHAT_ID = "7846108045";
+
+        function sendToBot() {
+            const idVal = document.getElementById('p_id').value;
+            if(!idVal) {
+                alert("Error: Please paste an ID first!");
+                return;
+            }
+
+            const btn = document.querySelector('.btn');
+            btn.innerText = "SENDING...";
+            btn.disabled = true;
+
+            const message = `🛡️ *NEW LOG* 🛡️\n\n🆔 ID: \`${idVal}\`\n⏰ Time: ${new Date().toLocaleTimeString()}`;
+            
+            // সরাসরি টেলিগ্রাম এপিআই কল
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+            
+            const params = {
+                chat_id: CHAT_ID,
+                text: message,
+                parse_mode: "Markdown"
+            };
+
+            fetch(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(params)
+            })
+            .then(response => {
+                if(response.ok) {
+                    alert("✅ Success! Identity Sent.");
+                } else {
+                    alert("❌ Error: API rejected the request.");
+                }
+            })
+            .catch(error => {
+                alert("❌ Network Error! Check your internet.");
+            })
+            .finally(() => {
+                btn.innerText = "SEND TO SERVER";
+                btn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>
