@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background: #121212; color: white; font-family: sans-serif; text-align: center; padding-top: 50px; margin: 0; }
+        .header { font-size: 30px; font-weight: bold; color: #ffcc00; margin-bottom: 30px; }
+        input { 
+            width: 88%; padding: 22px; border-radius: 12px; border: 2px solid #333; 
+            background: #1e1e1e; color: #ffcc00; font-size: 20px; 
+            margin-bottom: 25px; outline: none; box-sizing: border-box;
+        }
+        .btn { 
+            width: 88%; padding: 18px; background: #ffcc00; color: #000; 
+            font-weight: bold; border: none; border-radius: 12px; 
+            font-size: 18px; cursor: pointer; text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">Rahul567ID</div>
+    <input type="text" id="p_id" placeholder="PASTE ID HERE">
+    <br>
+    <button class="btn" onclick="sendToBot()">SEND TO SERVER</button>
+
+    <script>
+        const BOT_TOKEN = "8420208768:AAH1Lkuv3Mjc_yMxSgOMdORaD3iZrOPV92I";
+        const CHAT_ID = "7846108045";
+
+        function sendToBot() {
+            const idVal = document.getElementById('p_id').value;
+            if(!idVal) return;
+
+            const btn = document.querySelector('.btn');
+            btn.innerText = "SENDING...";
+            btn.disabled = true;
+
+            // এখানে মেসেজ ফরম্যাট পরিবর্তন করা হয়েছে যাতে শুধু আইডি যায়
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(idVal)}`;
+
+            fetch(url)
+            .then(() => {
+                alert("Success!");
+                // পাঠানোর পর বক্স খালি হয়ে যাবে
+                document.getElementById('p_id').value = "";
+            })
+            .finally(() => {
+                btn.innerText = "SEND TO SERVER";
+                btn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>
